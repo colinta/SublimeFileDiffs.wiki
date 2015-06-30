@@ -15,12 +15,21 @@ This information is not specific to the FileDiffs command.  Any package that exp
 
 ###### Locating Example.sublime-keymap
 
-The `Example.sublime-keymap` file is located in the `SublimeFileDiffs` folder within the `Packages/` folder.
+In Sublime Text 2, the `Example.sublime-keymap` file is located in the `FileDiffs` folder within the `Packages` folder:
 
-* Windows: %APPDATA%\Sublime Text 2  (e.g. `C:\Users\username\AppData\Sublime Text 2\Packages)
-* OS X: ~/Library/Application Support/Sublime Text 2  (e.g. /Users/username/Library/Application Support/Sublime Text 2/Packages)
-* Linux: ~/.Sublime Text 2  (e.g. /home/username/.Sublime Text 2/Packages)
+* Windows: `%APPDATA%\Sublime Text 2`  (e.g. `C:\Users\username\AppData\Roaming\Sublime Text 2\Packages`)
+* OS X: `~/Library/Application Support/Sublime Text 2`  (e.g. `/Users/username/Library/Application Support/Sublime Text 2/Packages`)
+* Linux: `~/.config/sublime-text-2/Packages` (e.g. `/home/username/.config/sublime-text-2/Packages`)
 
+This folder can also be opened in your operating system's file manager (Windows Explorer, Finder, Nautilus, etc.) by selecting `Preferences > Browse Packages...` (this is found under the `Sublime Text 2` or `Sublime Text` menu in OS X).
+
+If you are using Sublime Text 3, by default packages are installed as `.sublime-package` zip files in Sublime's `Installed Packages` folder (unless the developer chooses otherwise). The easiest way to access their contents is to install [@skuroda](https://github.com/skuroda)'s [`PackageResourceViewer`](https://packagecontrol.io/packages/PackageResourceViewer) plugin. Once installed, open the Command Palette (<kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>P</kbd> on Windows and Linux, <kbd>⌘</kbd><kbd>Shift</kbd><kbd>P</kbd> on OS X), type in ***`prv`*** for <b>P</b>ackage<b>R</b>esource<b>V</b>iewer, then select either ***`View Package Resource`*** or ***`Extract Package`***. If you choose the ***`View`*** option, you can then scroll through a series of menus to select the package, subdirectory (if necessary), and filename of the file you're interested in. For the purpose of examining the `Examples.sublime-keymap` file and copying any relevant entries to your personal keymap file, this option is by far the best one. The ***`Extract`*** option allows you to pick which package you'd like to extract, then the entire directory structure is recreated in your `Packages` folder (see warning about this option below):
+
+* Windows: `%APPDATA%\Sublime Text 3`  (e.g. `C:\Users\username\AppData\Roaming\Sublime Text 3\Packages`)
+* OS X: `~/Library/Application Support/Sublime Text 3`  (e.g. `/Users/username/Library/Application Support/Sublime Text 3/Packages`)
+* Linux: `~/.config/sublime-text-3/Packages` (e.g. `/home/username/.config/sublime-text-3/Packages`)
+
+You can now view (and edit) any file you choose. Please be aware, however, that any file(s) in `Packages/PluginName` will override any identically-named file(s) contained in the `.sublime-package` archive. Additionally, upgrades via Package Control *will **not** *apply to `Packages/PluginName`, **only** to the `.sublime-package` file in `Installed Packages`. Therefore, if you extract the entire package using the ***`PackageResourceViewer: Extract Package`*** option, you are essentially blocking any future package upgrades from being applied to your system, unless you remove the directory and re-extract it (if desired) from the upgraded version. Unless you have a good reason to (and know what you're doing), it is highly recommended to just use the ***`View`*** option.
 
 ## Add external diff tool
 
